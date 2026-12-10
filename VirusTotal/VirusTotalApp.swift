@@ -27,7 +27,6 @@ struct VirusTotalApp: App {
         Window("VirusTotal for macOS", id: WindowID.main.rawValue) {
             mainWindowContent
                 .task(priority: .background) {
-                    appDelegate.menuPanelContent = { AnyView(MenuPanelView(updater: updaterController.updater, router: appDelegate.menuPanelRouter)) }
                     appDelegate.openMainWindowAction = {
                         openWindow(id: WindowID.main.rawValue)
                     }
@@ -233,6 +232,10 @@ struct VirusTotalApp: App {
             startingUpdater: !AppRuntime.isRunningTests,
             updaterDelegate: nil,
             userDriverDelegate: nil)
+        // Set here, not in the window's .task: at login the window may never appear, leaving the status item dead.
+        let updater = updaterController.updater
+        let router = appDelegate.menuPanelRouter
+        appDelegate.menuPanelContent = { AnyView(MenuPanelView(updater: updater, router: router)) }
         // Logging
         LogManager.configureLogging()
         appDelegate.shouldShowMainWindowOnLaunch = shouldShowFullMainWindowAfterRelaunch
