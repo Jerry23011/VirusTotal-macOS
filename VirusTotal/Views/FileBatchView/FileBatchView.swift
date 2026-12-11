@@ -12,6 +12,8 @@ struct FileBatchView: View {
     @State private var isFileImporterPresent: Bool = false
     @State private var isFileDropped: Bool = false
 
+    @Environment(\.inMenuPanel) private var inMenuPanel
+
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
@@ -25,8 +27,8 @@ struct FileBatchView: View {
                 bottomActionsView
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.vertical)
-            .padding(.horizontal, 20)
+            .padding(.vertical, inMenuPanel ? 4 : 16)
+            .padding(.horizontal, inMenuPanel ? 12 : 20)
             .onDrop(of: [.fileURL], delegate: AnyDropDelegate(
                 isTargeted: $isFileDropped.animation(.linear(duration: 0.1)),
                 onValidate: { dropInfo in
@@ -66,6 +68,9 @@ struct FileBatchView: View {
                 }
             }
         }
+        .onChange(of: isFileImporterPresent) { _, presented in
+            NotificationCenter.default.post(name: .menuPanelModalChanged, object: presented)
+        }
     }
 
     // MARK: - View Components
@@ -84,20 +89,21 @@ struct FileBatchView: View {
             Spacer()
 
             Image(systemName: "document.on.document")
-                .font(.system(size: 80))
+                .font(.system(size: inMenuPanel ? 44 : 80))
                 .symbolRenderingMode(.hierarchical)
                 .foregroundStyle(Color.accentColor)
 
             OpenFinderButton(title: "filebatchview.button.open.finder",
                              systemImage: "folder") {isFileImporterPresent = true}
-                .frame(width: 200)
+                .frame(minWidth: 200)
+                        .fixedSize()
                 .padding(.top)
                 .scaleEffect(isFileDropped ? 1.05 : 1)
                 .animation(.spring, value: isFileDropped)
                 .keyboardShortcut("o", modifiers: .command)
                 .fileImporter(
                     isPresented: $isFileImporterPresent,
-                    allowedContentTypes: [.data],
+                    allowedContentTypes: fileScanContentTypes,
                     allowsMultipleSelection: true
                 ) { result in
                     handleFileImporterResult(result)
@@ -132,7 +138,7 @@ struct FileBatchView: View {
                 .disabled(viewModel.isProcessing)
                 .fileImporter(
                     isPresented: $isFileImporterPresent,
-                    allowedContentTypes: [.data],
+                    allowedContentTypes: fileScanContentTypes,
                     allowsMultipleSelection: true
                 ) { result in
                     handleFileImporterResult(result)
@@ -148,6 +154,7 @@ struct FileBatchView: View {
                     Button("filebatchview.button.start.analysis", action: startBatchAnalysis)
                         .buttonStyle(.borderedProminent)
                         .keyboardShortcut(.return, modifiers: .command)
+                        .disabled(viewModel.isPreparingFiles)
                 }
             }
         }

@@ -11,6 +11,7 @@ import Defaults
 struct AdvancedTab: View {
     @State private var miniMode = Defaults[.miniMode]
     @State private var showRestartAlert = false
+    @Default(.menuBarOnly) private var menuBarOnly: Bool
 
     var body: some View {
         Form {
@@ -22,14 +23,30 @@ struct AdvancedTab: View {
                                      subtitleText: "settings.advanced.mini.restart")
                 }
                 .padding(.vertical, 4)
+                .disabled(menuBarOnly)
                 .onChange(of: miniMode) {
                     showRestartAlert = true
+                }
+
+                if menuBarOnly {
+                    Text("menu.panel.mini.disabled")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                Toggle(isOn: $menuBarOnly) {
+                    SettingsViewItem(color: .orange,
+                                     systemImage: "menubar.rectangle",
+                                     labelText: "settings.advanced.menubar_only",
+                                     subtitleText: "settings.advanced.menubar_only.subtitle")
+                }
+                .onChange(of: menuBarOnly) {
+                    NotificationCenter.default.post(name: .menuBarModeChanged, object: nil)
                 }
             }
         }
         .controlSize(.small)
         .formStyle(.grouped)
-        .scrollDisabled(true)
         .alert("settings.restart.alert.title", isPresented: $showRestartAlert) {
             Button("settings.restart.alert.confirm") {
                 saveMiniModePreference()
