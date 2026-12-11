@@ -104,10 +104,11 @@ struct MenuPanelView: View {
                 }
             } label: {
                 Label("menu.panel.more", systemImage: "ellipsis.circle")
-                    .navHighlight(selected: false, pressed: false)
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
+            // AppKit draws a Menu label itself, so the fill goes on the Menu, not on its label.
+            .navHighlight(selected: false, pressed: false)
         }
         // The selection fill is the only state indicator; the focus ring would double it.
         .focusEffectDisabled()
@@ -251,8 +252,8 @@ private struct NavHighlight: ViewModifier {
 
     func body(content: Content) -> some View {
         let fill: Color = selected ? .accentColor.opacity(0.2)
-            : pressed ? .primary.opacity(0.12)
-            : hovering ? .primary.opacity(0.06) : .clear
+            : pressed ? .primary.opacity(0.18)
+            : hovering ? .primary.opacity(0.1) : .clear
         content
             .foregroundStyle(.primary)
             .padding(.horizontal, 9)
