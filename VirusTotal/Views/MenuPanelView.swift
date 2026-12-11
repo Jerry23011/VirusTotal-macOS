@@ -104,6 +104,7 @@ struct MenuPanelView: View {
                 }
             } label: {
                 Label("menu.panel.more", systemImage: "ellipsis.circle")
+                    .navHighlight(selected: false, pressed: false)
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
@@ -209,14 +210,8 @@ struct MenuPanelView: View {
         let selected = !router.showingSettings && currentSection == item
         return Button { select(item) } label: {
             Label(item == .fileBatch ? "menu.panel.batch" : item.titleKey, systemImage: item.systemImageName)
-                .foregroundStyle(.primary)
-                .padding(.horizontal, 9)
-                .padding(.vertical, 6)
-                .background(selected ? Color.accentColor.opacity(0.2) : Color.clear,
-                            in: Capsule())
-                .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PanelNavButtonStyle(selected: selected))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
@@ -245,6 +240,40 @@ struct MenuPanelView: View {
         case .history: ScanHistoryView(compact: true)
         case .log: LogView()
         }
+    }
+}
+
+/// Capsule highlight for the navigation bar: weaker on hover/press than the selection fill.
+private struct NavHighlight: ViewModifier {
+    let selected: Bool
+    let pressed: Bool
+    @State private var hovering = false
+
+    func body(content: Content) -> some View {
+        let fill: Color = selected ? .accentColor.opacity(0.2)
+            : pressed ? .primary.opacity(0.12)
+            : hovering ? .primary.opacity(0.06) : .clear
+        content
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 6)
+            .background(fill, in: Capsule())
+            .contentShape(Capsule())
+            .onHover { hovering = $0 }
+    }
+}
+
+private extension View {
+    func navHighlight(selected: Bool, pressed: Bool) -> some View {
+        modifier(NavHighlight(selected: selected, pressed: pressed))
+    }
+}
+
+private struct PanelNavButtonStyle: ButtonStyle {
+    let selected: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.navHighlight(selected: selected, pressed: configuration.isPressed)
     }
 }
 
