@@ -108,6 +108,8 @@ struct MenuPanelView: View {
             .menuStyle(.borderlessButton)
             .fixedSize()
         }
+        // The selection fill is the only state indicator; the focus ring would double it.
+        .focusEffectDisabled()
     }
 
     private var footerButtons: some View {
