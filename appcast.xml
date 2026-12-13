@@ -3,6 +3,31 @@
     <channel>
         <title>VirusTotal</title>
         <item>
+            <title>1.5.4</title>
+            <description><![CDATA[
+            <h2>What's New</h2>
+            <ul>
+            <li>Your VirusTotal API key is now stored securely in the macOS Keychain.</li>
+            <li>Changing Mini Mode now prompts you to restart the app to apply the change.</li>
+            <li>Added Russian localization.</li>
+            </ul>
+
+            <h2>Changes &amp; Fixes</h2>
+            <ul>
+            <li>Improved file drag-and-drop handling, including files dragged from the Dock.</li>
+            <li>Reduced UI delays and improved feedback when dropped files cannot be read.</li>
+            <li>Added missing translations for App Shortcuts and Log View, and updated Simplified Chinese strings.</li>
+            <li>Updated Sparkle, Vortex, and Alamofire.</li>
+            <li>Fixed an Xcode archiving error.</li>
+            </ul>
+            ]]></description>
+            <pubDate>Mon, 14 Dec 2026 01:51:36 +0800</pubDate>
+            <sparkle:version>20</sparkle:version>
+            <sparkle:shortVersionString>1.5.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/Jerry23011/VirusTotal-macOS/releases/latest/download/VirusTotal.dmg" length="5220876" type="application/octet-stream" sparkle:edSignature="J5j1DDAhfvfGabX7EKUyygK4MrNgYk+t25Iqq6uCugSnjv0TpWU2CdUcX1U6AjWcPuyLTClUz98iUjmrSMgiAQ=="/>
+        </item>
+        <item>
             <title>1.5.3</title>
             <description><![CDATA[
             <h2>What's New</h2>
@@ -31,15 +56,6 @@
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:releaseNotesLink>https://github.com/Jerry23011/VirusTotal-macOS/releases#:~:text=Compare-,1.5.2,-Latest</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/Jerry23011/VirusTotal-macOS/releases/latest/download/VirusTotal.dmg" length="5549866" type="application/octet-stream" sparkle:edSignature="ejaXW5ik7EKVI7zAk9WlK79U4Ob5pVA3NdKmBwbK8z/sIYrt6Kf2IKiR7KgpSYzAIgIOvVGaMEtd2NcA53YZDA=="/>
-        </item>
-        <item>
-            <title>1.5.1</title>
-            <pubDate>Wed, 17 Sep 2025 09:33:52 -0700</pubDate>
-            <sparkle:version>16</sparkle:version>
-            <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://github.com/Jerry23011/VirusTotal-macOS/releases#:~:text=Compare-,1.5.1,-Latest</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/Jerry23011/VirusTotal-macOS/releases/latest/download/VirusTotal.dmg" length="4990636" type="application/octet-stream" sparkle:edSignature="gj5fsGyIJlg6xkQObgZ311MwQ1kzHBTLCBLyHrUED3h9AN9ToCMWueu7trgOYX/mcojzZBeZa4c9ED+522j3AQ=="/>
         </item>
     </channel>
 </rss>
