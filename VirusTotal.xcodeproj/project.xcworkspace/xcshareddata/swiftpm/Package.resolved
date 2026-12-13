@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/twostraws/Vortex",
       "state" : {
-        "revision" : "9d9d9016ceace579455f01f8e0bd59facae7d252",
-        "version" : "1.0.4"
+        "revision" : "6c01f073c48bc718fed1a97e859eee7bd9914cb8",
+        "version" : "1.0.6"
       }
     }
   ],
