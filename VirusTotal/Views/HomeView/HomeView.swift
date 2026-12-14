@@ -29,7 +29,7 @@ struct HomeView: View {
                     .padding(.trailing, 10)
                     .keyboardShortcut("r", modifiers: .command)
                 }
-                .frame(height: 35)
+                .frame(minHeight: 35)
             }
             Section {
                 QuotaItem(title: "homepage.quota.hourly",
