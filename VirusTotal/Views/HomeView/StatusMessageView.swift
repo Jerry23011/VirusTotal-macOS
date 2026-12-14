@@ -28,6 +28,7 @@ struct StatusMessageView: View {
         }
         .font(.title3)
         .foregroundStyle(.primary)
+        .fixedSize(horizontal: false, vertical: true)
         .animation(.easeInOut(duration: 0.2), value: statusSuccess)
     }
 }
